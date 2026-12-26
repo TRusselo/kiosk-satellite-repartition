@@ -1,16 +1,17 @@
 # Partition audit, 2026-12-25
 
-Nine devices, five models. Everything was read-only. Sizes are in MB (1024 x 1024 bytes).
+Nine devices, five models, all read-only. This is a record of that day; the guides are linked from the
+[README](../README.md). Sizes are in MB (1024 x 1024 bytes).
 
 ## Results
 
 | Model | Units | Two slots? | User storage now | Possible | Gain |
 | --- | --- | --- | --- | --- | --- |
-| Lenovo Smart Display 8 (`amber`) | 2 | Yes | 1077 | 2150 / about 2076 | about 1000 |
+| Lenovo Smart Display 8 (`amber`) | 2 | Yes | 1077 | 2150 / 2077 | about 1000 |
 | Echo 2nd gen (`radar`) | 1 | Yes | 1272 | 2791 | 1519 |
-| Echo Plus 2nd gen (`lidar`) | 3 | Yes | 4870 | 6094 | 1223 |
-| Echo Show 8 1st gen (`crown`) | 2 | **No** | 3948 / 3946 | about 5735 | about 1790 |
-| Lenovo Smart Clock (`mt8167s_som`) | 1 | Yes | 5118 | 5618 | 499 |
+| Echo Plus 2nd gen (`lidar`) | 3 | Yes | 4870 | 6093 | 1223 |
+| Echo Show 8 1st gen (`crown`) | 2 | **No** | 3948 / 3946 | 5737 / 5735 | 1789 |
+| Lenovo Smart Clock (`mt8167s_som`) | 1 | Yes | 5118 | 5617 | 499 |
 
 The possible sizes are calculated. None has been written to a device.
 
@@ -70,20 +71,6 @@ start from a changed table yet.**
 
 - The tool already exists in the Lenovo LineageOS repository (`scripts/repartition-amber.py`) and has not been run on
   a display. The two displays have different layouts.
-
-## Proposed common method
-
-1. Identify the device by hardware ID, and refuse anything whose table is not a known one.
-2. Edit only the start and end of entries in the device's own live table. Keep names, GUIDs, types, attributes and
-   entry numbers. Shrink unused slot B partitions to a stub instead of deleting them.
-3. Read the storage size from the device.
-4. Write the second copy of the table, then the first, and read both back.
-5. Use a layout per model, and a separate way of running it per platform: TWRP for Echos, fastboot for `amber`.
-
-User storage grows at its front, so it cannot simply be enlarged. It is either wiped or copied. On `lidar` and `radar`
-the freed slot B area is larger than the data in use, so TWRP could copy user storage there, change the table, and let
-Android grow it after the restart. That would keep settings and Wi-Fi. TWRP can be started over Wi-Fi by the same route
-the updater uses. **This is an idea and is untested.**
 
 ## Limits of this audit
 
